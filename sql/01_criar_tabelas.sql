@@ -77,6 +77,14 @@ CREATE TABLE category_translation (
     product_category_name_english VARCHAR(100)
 );
 
+CREATE TABLE geolocation (
+    geolocation_zip_code_prefix VARCHAR(10),
+    geolocation_lat             DOUBLE PRECISION, -- Coordenadas
+    geolocation_lng             DOUBLE PRECISION,
+    geolocation_city            VARCHAR(100),
+    geolocation_state           CHAR(2)
+);
+
 
 
 
