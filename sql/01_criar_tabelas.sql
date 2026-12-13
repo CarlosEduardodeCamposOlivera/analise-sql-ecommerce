@@ -19,7 +19,16 @@ CREATE TABLE orders (
 );
 
 
-
+CREATE TABLE order_items (
+    order_id            VARCHAR(50) REFERENCES orders(order_id), -- Chave Estrangeira
+    order_item_id       INTEGER,
+    product_id          VARCHAR(50),
+    seller_id           VARCHAR(50),
+    shipping_limit_date TIMESTAMP,
+    price               NUMERIC(10,2), -- Até 10 dígitos, 2 depois da vírgula
+    freight_value       NUMERIC(10,2),
+    PRIMARY KEY (order_id, order_item_id)
+);
 
 
 
