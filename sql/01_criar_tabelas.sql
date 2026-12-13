@@ -41,9 +41,15 @@ CREATE TABLE order_payments (
     PRIMARY KEY (order_id, payment_sequential)
 );
 
-
-
-
+CREATE TABLE order_reviews (
+    review_id               VARCHAR(50),
+    order_id                VARCHAR(50) REFERENCES orders(order_id),
+    review_score            INTEGER,
+    review_comment_title    TEXT,
+    review_comment_message  TEXT,
+    review_creation_date    TIMESTAMP,
+    review_answer_timestamp TIMESTAMP
+);
 
 
 
