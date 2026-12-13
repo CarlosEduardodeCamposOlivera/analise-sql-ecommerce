@@ -32,4 +32,18 @@ CREATE TABLE order_items (
 
 
 
+CREATE TABLE order_payments (
+    order_id             VARCHAR(50) REFERENCES orders(order_id),
+    payment_sequential   INTEGER, -- Ordem pagamento
+    payment_type         VARCHAR(20), -- cartão crédito, débito, boleto, ...
+    payment_installments INTEGER, -- parcelas
+    payment_value        NUMERIC(10,2), -- valor
+    PRIMARY KEY (order_id, payment_sequential)
+);
+
+
+
+
+
+
 
