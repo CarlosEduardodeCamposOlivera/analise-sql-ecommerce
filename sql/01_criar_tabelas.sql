@@ -5,3 +5,22 @@ CREATE TABLE customers (
     customer_city            VARCHAR(100),
     customer_state           CHAR(2)
 );
+
+
+CREATE TABLE orders (
+	order_id                      VARCHAR(50) PRIMARY KEY,
+    customer_id                   VARCHAR(50) REFERENCES customers(customer_id), -- Chave Estrangeira
+    order_status                  VARCHAR(20),
+    order_purchase_timestamp      TIMESTAMP,  -- Tipo Data e Hora
+    order_approved_at             TIMESTAMP,
+    order_delivered_carrier_date  TIMESTAMP,
+    order_delivered_customer_date TIMESTAMP,
+    order_estimated_delivery_date TIMESTAMP
+);
+
+
+
+
+
+
+
